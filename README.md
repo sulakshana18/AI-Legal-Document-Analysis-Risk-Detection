@@ -138,13 +138,73 @@ Contracts are processed locally by default. Temporary extraction files are delet
 
 ## Future Enhancements
 
-- Tesseract OCR and layout-aware PDF extraction
-- Legal-BERT or Longformer training/evaluation
-- Clause-level explanations and calibrated confidence
-- Human-feedback retraining
-- Authentication and encrypted persistence
-- Versioned model registry
+The following enhancements are planned to improve the accuracy, scalability, usability, and intelligence of the AI Legal Document Analysis & Risk Detection System.
 
+### 1. Advanced Legal NLP Models
+- Integrate Legal-BERT or other legal-domain transformer models for improved clause classification and contextual understanding.
+- Experiment with Longformer or other long-context models to analyze lengthy legal contracts.
+- Compare transformer-based models against the existing TF-IDF + Linear SVM baseline using precision, recall, and F1-score.
+
+### 2. Retrieval-Augmented Generation (RAG)
+- Implement a Retrieval-Augmented Generation (RAG) pipeline to retrieve relevant clauses and supporting legal references.
+- Use vector embeddings and semantic search to identify similar clauses across contracts.
+- Generate evidence-grounded explanations with references to the original document.
+- Reduce unsupported responses by restricting generated explanations to retrieved contract content.
+
+### 3. Explainable AI (XAI)
+- Integrate explainability techniques such as SHAP or LIME where appropriate.
+- Highlight important words and phrases that influence clause classification.
+- Provide transparent explanations for risk predictions and classification confidence.
+- Improve user trust by showing the evidence behind each model prediction.
+
+### 4. Improved Risk Detection
+- Develop context-aware risk scoring instead of relying only on predefined rules.
+- Detect contradictory, ambiguous, and unusually broad contractual provisions.
+- Improve missing-clause detection using semantic similarity and clause-level context.
+- Introduce configurable risk policies for different contract types, including NDAs, employment agreements, and service contracts.
+
+### 5. Advanced Document Processing
+- Integrate OCR using Tesseract for scanned PDF documents.
+- Improve extraction of tables, headings, numbered clauses, and complex document layouts.
+- Preserve clause locations, page references, and document structure more accurately.
+- Support additional formats such as RTF and HTML.
+
+### 6. Contract Comparison and Version Tracking
+- Compare two versions of a contract and identify added, removed, or modified clauses.
+- Highlight changes in contractual obligations and risk levels.
+- Generate a structured contract change report.
+- Track changes in risk findings across document versions.
+
+### 7. Interactive Legal Review Assistant
+- Introduce a conversational interface for asking questions about uploaded contracts.
+- Support questions such as:
+  - What are the termination conditions?
+  - Which clauses contain liability obligations?
+  - Are there any potentially concerning renewal provisions?
+- Provide answers with references to the relevant clause and page.
+- Keep the assistant focused on contract understanding and human review rather than legal advice.
+
+### 8. Model Optimization and Deployment
+- Optimize inference using model caching, batch processing, and efficient preprocessing.
+- Introduce model versioning and reproducible experiment tracking.
+- Containerize the application using Docker.
+- Add CI/CD workflows using GitHub Actions for automated testing and code quality checks.
+- Explore deployment options for secure internal use while maintaining document privacy.
+
+### 9. Human-in-the-Loop Learning
+- Allow reviewers to correct clause classifications and risk findings.
+- Store feedback separately from original contract data.
+- Use validated reviewer feedback to improve future model training.
+- Evaluate model performance on corrected and newly annotated examples.
+
+### 10. Security and Privacy Improvements
+- Add optional password-protected access for locally hosted deployments.
+- Implement encrypted storage for saved reports.
+- Introduce configurable data retention and automatic deletion policies.
+- Add audit logs for document processing and report access.
+- Provide secure document handling for confidential contracts.
+
+These enhancements will progressively transform the application into a more accurate, explainable, and privacy-conscious contract review assistant.
 ## Screenshots
 
 Place application screenshots in `docs/screenshots/` and add them here after local verification.
