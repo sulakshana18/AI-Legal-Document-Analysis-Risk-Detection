@@ -1,0 +1,12 @@
+[
+ {"document_id":"sample-contract-1","clause_text":"Either party may terminate this Agreement upon thirty days written notice.","category":"Termination"},
+ {"document_id":"sample-contract-1","clause_text":"The receiving party shall protect confidential information and shall not disclose it.","category":"Confidentiality"},
+ {"document_id":"sample-contract-2","clause_text":"The Provider shall indemnify and hold harmless the Customer from third-party claims.","category":"Indemnification"},
+ {"document_id":"sample-contract-2","clause_text":"Liability is limited to fees paid in the twelve months preceding the claim.","category":"Limitation of Liability"},
+ {"document_id":"sample-contract-3","clause_text":"This Agreement shall be governed by the laws of the State of New York.","category":"Governing Law"},
+ {"document_id":"sample-contract-3","clause_text":"This Agreement automatically renews for successive one-year terms.","category":"Renewal"},
+ {"document_id":"sample-contract-4","clause_text":"The Customer has audit rights to verify compliance upon reasonable notice.","category":"Audit Rights"},
+ {"document_id":"sample-contract-4","clause_text":"The Supplier shall maintain commercial general liability insurance.","category":"Insurance"},
+ {"document_id":"sample-contract-5","clause_text":"Neither party may assign this Agreement without prior written consent.","category":"Assignment"},
+ {"document_id":"sample-contract-5","clause_text":"Disputes shall first be mediated and then resolved by binding arbitration.","category":"Dispute Resolution"}
+]
