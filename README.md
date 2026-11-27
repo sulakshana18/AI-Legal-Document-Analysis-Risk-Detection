@@ -1,58 +1,127 @@
 # AI Legal Document Analysis & Risk Detection System
 
-A local, end-to-end academic application for uploading contracts, extracting and segmenting clauses, classifying clauses with a genuine scikit-learn baseline, identifying potentially concerning provisions using explainable rules, and exporting review reports.
+An AI-powered application that helps users review legal contracts by extracting important clauses, classifying them using machine learning, and identifying provisions that may need further attention.
 
-> **Not legal advice:** the system assists human review only. It does not determine legal enforceability or replace a qualified legal professional.
+The project combines Natural Language Processing (NLP), Machine Learning, and rule-based risk detection to make contract review more organized and efficient.
+
+> **Disclaimer:** This project is developed for academic and educational purposes. It assists with document review but does not provide legal advice or replace a qualified legal professional.
+
+## About the Project
+
+Legal contracts often contain lengthy clauses, complex language, and important conditions that can be difficult to review manually.
+
+The goal of this project is to simplify the initial contract review process by building an application that can analyze uploaded documents, identify relevant clauses, and highlight potentially concerning provisions.
+
+The system uses a machine learning model to classify contract clauses and an explainable rule-based engine to identify possible risks. Each finding includes the original contract text so that users can review the evidence themselves.
 
 ## Features
 
-- PDF, DOCX, and TXT document upload with size/type/empty-file validation
-- PDF page-aware text extraction and clear scanned-PDF/OCR guidance
-- Paragraph and heading-aware clause segmentation with IDs, offsets, and section titles
-- Reproducible TF-IDF word/character n-gram + Linear SVM baseline
-- Document-level train/validation/test splits to reduce clause leakage
-- Optional advanced transformer configuration (not downloaded automatically)
-- Transparent risk rules for liability, indemnification, renewal, termination, and missing provisions
-- Streamlit dashboard, upload/analyze, clause explorer, risk analysis, evaluation, and history pages
-- SQLite analysis metadata and report history
-- PDF, JSON, and CSV report exports
-- Unit and end-to-end workflow tests
+- Upload legal contracts in PDF, DOCX, and TXT formats.
+- Extract text from documents and preserve page information where available.
+- Automatically divide contracts into meaningful clauses and sections.
+- Classify clauses using a TF-IDF and Linear SVM machine learning model.
+- Identify potentially concerning provisions related to liability, indemnification, renewal, and termination.
+- Detect possible missing contractual provisions.
+- Display clause-level predictions, confidence scores, and risk explanations.
+- Explore clauses using search and category filters.
+- View contract analysis through an interactive Streamlit dashboard.
+- Save analysis history using a local SQLite database.
+- Export analysis reports in PDF, JSON, and CSV formats.
+- Evaluate model performance using precision, recall, and F1-score.
 
-## Architecture
+## Technology Stack
 
-```mermaid
-flowchart LR
-  U[User Upload] --> V[Validation]
-  V --> E[PDF / DOCX / TXT Extractor]
-  E --> S[Clause Segmenter]
-  S --> M[Baseline ML Classifier]
-  S --> R[Explainable Risk Engine]
-  M --> X[Structured Report]
-  R --> X
-  X --> UI[Streamlit Pages]
-  X --> DB[(SQLite History)]
-  X --> O[PDF / JSON / CSV Exports]
+| Category | Technologies |
+|---|---|
+| Programming Language | Python |
+| Machine Learning | Scikit-learn, Linear SVM |
+| NLP | TF-IDF, N-grams, Text Preprocessing |
+| Data Processing | Pandas, NumPy |
+| Document Processing | PyMuPDF, python-docx |
+| Frontend | Streamlit |
+| Database | SQLite |
+| Visualization | Plotly |
+| Model Storage | Joblib |
+| Testing | Pytest |
+
+## Project Architecture
+
+The application is organized into separate modules to keep document processing, machine learning, risk analysis, and reporting easy to maintain.
+
+```text
+AI-Legal-Document-Analysis/
+│
+├── app.py
+├── requirements.txt
+├── README.md
+│
+├── config/
+├── data/
+│   ├── raw/
+│   ├── processed/
+│   └── sample/
+│
+├── models/
+│   ├── trained/
+│   └── evaluation/
+│
+├── src/
+│   ├── data/
+│   ├── document/
+│   ├── ml/
+│   ├── risk/
+│   ├── reports/
+│   ├── database/
+│   └── utils/
+│
+├── pages/
+└── tests/
 ```
 
-Main modules:
+### How the system works
 
-- `src/document/` — extraction and segmentation
-- `src/data/` — CUAD loading and preprocessing
-- `src/ml/` — training, prediction, evaluation, registry
-- `src/risk/` — explainable risk rules and detection
-- `src/reports/` — export implementations
-- `src/database/` — local SQLite history
-- `pages/` — Streamlit multipage interface
+1. The user uploads a contract.
+2. The application extracts the document text.
+3. The extracted content is divided into individual clauses.
+4. The trained machine learning model classifies the clauses.
+5. The risk detection engine checks for potentially concerning provisions.
+6. The application displays the results with supporting contract text.
+7. The user can review and export the analysis report.
 
 ## Dataset
 
-The primary dataset is [CUAD](https://github.com/TheAtticusProject/cuad) / [Hugging Face](https://huggingface.co/datasets/theatticusproject/cuad). Download the official JSON under `data/raw/` and inspect its SQuAD-style `data[].paragraphs[].context/qas.answers` structure. The loader in `src/data/dataset_loader.py` preserves document identifiers, original answer text, category labels derived from CUAD questions, and answer offsets.
+The project uses the **Contract Understanding Atticus Dataset (CUAD)** for contract clause extraction and classification.
 
-A clearly marked sample dataset is supplied in `data/sample/sample_clauses.json` for development only. It must not be used to claim real model performance.
+- [CUAD GitHub Repository](https://github.com/TheAtticusProject/cuad)
+- [CUAD Dataset on Hugging Face](https://huggingface.co/datasets/theatticusproject/cuad)
+
+CUAD contains legal contracts with expert-annotated answers for different contractual provisions. The dataset is used to prepare labeled clause data for machine learning.
+
+The data processing pipeline extracts the document text, clause annotations, category labels, and source offsets.
+
+A small sample dataset is also included for development and testing. It is intended only for checking the application workflow and must not be used to report real model performance.
+
+## Machine Learning Approach
+
+The baseline model uses TF-IDF features with word and character n-grams, followed by a Linear Support Vector Machine (Linear SVM).
+
+The word n-grams help identify meaningful phrases, while character n-grams can capture variations in legal terminology and wording.
+
+The training pipeline includes:
+
+- Data preprocessing and feature extraction
+- Document-level train, validation, and test splitting
+- Model training and prediction
+- Evaluation using precision, recall, and F1-score
+- Saving the trained model for later use
+
+Documents are split before creating the clause-level training records to reduce data leakage between training and testing.
+
+The project also includes an optional configuration for future transformer-based models such as Legal-BERT.
 
 ## Installation
 
-Python 3.11+ is recommended.
+Python 3.11 or later is recommended.
 
 ### Windows PowerShell
 
@@ -63,7 +132,7 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### Linux/macOS
+### Linux / macOS
 
 ```bash
 python3 -m venv .venv
@@ -72,143 +141,117 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-Optional OCR: install Tesseract OCR and add OCR integration before processing scanned PDFs. The application reports when OCR may be necessary and does not silently accept empty extracted text.
+## Dataset Preparation and Training
 
-## Prepare and Train
+Download the official CUAD dataset and place the JSON file inside the `data/raw/` directory.
 
-Train with the development sample:
+Example:
+
+```text
+data/
+└── raw/
+    └── CUADv1.json
+```
+
+Train the model using the development sample:
 
 ```powershell
 .\.venv\Scripts\python.exe src\ml\train.py data\sample\sample_clauses.json --sample
 ```
 
-Train with official CUAD JSON:
+Train using the official CUAD dataset:
 
 ```powershell
 .\.venv\Scripts\python.exe src\ml\train.py data\raw\CUADv1.json
 ```
 
-Linux/macOS use `python src/ml/train.py ...`. Training saves `models/trained/baseline.joblib`, split records, and evaluation output when requested through the evaluation page.
+For Linux or macOS:
 
-The baseline uses a scikit-learn `FeatureUnion` of word (1–2 grams) and character (3–5 grams) TF-IDF features with `LinearSVC`. Documents are split before creating train, validation, and test sets so clauses from one contract do not leak across splits. There is no fabricated metric. The evaluation page displays only actual test-set results after training.
+```bash
+python src/ml/train.py data/raw/CUADv1.json
+```
 
-## Run the Application
+The training pipeline saves the trained model and relevant evaluation artifacts in the `models/` directory.
 
-Windows:
+Model performance should be reported only after training and evaluation on the actual dataset.
+
+## Running the Application
+
+### Windows
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Linux/macOS:
+### Linux / macOS
 
 ```bash
-.venv/bin/python -m streamlit run app.py
+python -m streamlit run app.py
 ```
 
-Open the URL printed by Streamlit (normally `http://localhost:8501`).
+Once the application starts, open the local URL displayed in the terminal. By default, Streamlit uses:
+
+```text
+http://localhost:8501
+```
 
 ## Testing
+
+Run the automated test suite using:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -q
 ```
 
-Linux/macOS:
+Or on Linux and macOS:
 
 ```bash
 python -m pytest -q
 ```
 
-## Privacy
+The tests cover document extraction, clause segmentation, risk detection, machine learning functionality, report generation, and the main application workflow.
 
-Contracts are processed locally by default. Temporary extraction files are deleted after use. The application does not make external API calls or store uploaded document text in SQLite unless a report containing analysis metadata and findings is saved. The SQLite database stores report JSON for history so it can be reopened. Do not upload contracts to a deployment without reviewing hosting and retention controls.
+## Privacy and Data Handling
 
-## Advanced Model
+The application is designed to process documents locally.
 
-`ADVANCED_TRANSFORMER_ENABLED` is disabled by default. Future integration should use a suitable legal-domain pretrained model and introduce explicit opt-in, CPU/GPU requirements, and offline/model-cache controls. CPU inference is possible for small batches but slow; GPU support is recommended for training and batch processing.
+Uploaded contract contents are not sent to external APIs by default. Temporary extraction files are cleaned up after processing.
+
+Analysis history is stored locally using SQLite. Saved reports may contain contract-related findings and extracted evidence, so the database should be treated as confidential.
+
+For this reason, the application should be used with sample or authorized documents during development and testing.
 
 ## Limitations
 
-- ML quality depends on official CUAD availability and sufficient real training data.
-- Missing-clause detection is conservative and only reports a possible gap.
-- PDF layout fidelity and scanned-document OCR vary by source.
-- The baseline may mark unknown clauses as uncertain.
-- This project is not validated for legal-practice use.
+- Model performance depends on the quality and availability of the training dataset.
+- The baseline model may not correctly classify every contractual provision.
+- Risk detection uses predefined rules and may miss risks that require deeper legal interpretation.
+- Missing-clause detection can produce false positives.
+- Scanned PDFs may require OCR before their contents can be analyzed.
+- The system has not been validated for professional legal practice.
 
 ## Future Enhancements
 
-The following enhancements are planned to improve the accuracy, scalability, usability, and intelligence of the AI Legal Document Analysis & Risk Detection System.
+I plan to improve the project further by exploring:
 
-### 1. Advanced Legal NLP Models
-- Integrate Legal-BERT or other legal-domain transformer models for improved clause classification and contextual understanding.
-- Experiment with Longformer or other long-context models to analyze lengthy legal contracts.
-- Compare transformer-based models against the existing TF-IDF + Linear SVM baseline using precision, recall, and F1-score.
+- Legal-BERT and other transformer-based models for better clause classification.
+- Retrieval-Augmented Generation (RAG) for evidence-based contract explanations.
+- Explainable AI techniques to understand model predictions.
+- Contract comparison to identify changes between document versions.
+- OCR support for scanned contracts.
+- A conversational interface for asking questions about uploaded documents.
+- Improved risk detection using semantic analysis.
+- Docker-based deployment and automated testing with GitHub Actions.
+- Human feedback to improve clause classification and risk detection.
 
-### 2. Retrieval-Augmented Generation (RAG)
-- Implement a Retrieval-Augmented Generation (RAG) pipeline to retrieve relevant clauses and supporting legal references.
-- Use vector embeddings and semantic search to identify similar clauses across contracts.
-- Generate evidence-grounded explanations with references to the original document.
-- Reduce unsupported responses by restricting generated explanations to retrieved contract content.
-
-### 3. Explainable AI (XAI)
-- Integrate explainability techniques such as SHAP or LIME where appropriate.
-- Highlight important words and phrases that influence clause classification.
-- Provide transparent explanations for risk predictions and classification confidence.
-- Improve user trust by showing the evidence behind each model prediction.
-
-### 4. Improved Risk Detection
-- Develop context-aware risk scoring instead of relying only on predefined rules.
-- Detect contradictory, ambiguous, and unusually broad contractual provisions.
-- Improve missing-clause detection using semantic similarity and clause-level context.
-- Introduce configurable risk policies for different contract types, including NDAs, employment agreements, and service contracts.
-
-### 5. Advanced Document Processing
-- Integrate OCR using Tesseract for scanned PDF documents.
-- Improve extraction of tables, headings, numbered clauses, and complex document layouts.
-- Preserve clause locations, page references, and document structure more accurately.
-- Support additional formats such as RTF and HTML.
-
-### 6. Contract Comparison and Version Tracking
-- Compare two versions of a contract and identify added, removed, or modified clauses.
-- Highlight changes in contractual obligations and risk levels.
-- Generate a structured contract change report.
-- Track changes in risk findings across document versions.
-
-### 7. Interactive Legal Review Assistant
-- Introduce a conversational interface for asking questions about uploaded contracts.
-- Support questions such as:
-  - What are the termination conditions?
-  - Which clauses contain liability obligations?
-  - Are there any potentially concerning renewal provisions?
-- Provide answers with references to the relevant clause and page.
-- Keep the assistant focused on contract understanding and human review rather than legal advice.
-
-### 8. Model Optimization and Deployment
-- Optimize inference using model caching, batch processing, and efficient preprocessing.
-- Introduce model versioning and reproducible experiment tracking.
-- Containerize the application using Docker.
-- Add CI/CD workflows using GitHub Actions for automated testing and code quality checks.
-- Explore deployment options for secure internal use while maintaining document privacy.
-
-### 9. Human-in-the-Loop Learning
-- Allow reviewers to correct clause classifications and risk findings.
-- Store feedback separately from original contract data.
-- Use validated reviewer feedback to improve future model training.
-- Evaluate model performance on corrected and newly annotated examples.
-
-### 10. Security and Privacy Improvements
-- Add optional password-protected access for locally hosted deployments.
-- Implement encrypted storage for saved reports.
-- Introduce configurable data retention and automatic deletion policies.
-- Add audit logs for document processing and report access.
-- Provide secure document handling for confidential contracts.
-
-These enhancements will progressively transform the application into a more accurate, explainable, and privacy-conscious contract review assistant.
 ## Screenshots
 
-Place application screenshots in `docs/screenshots/` and add them here after local verification.
+Screenshots of the application will be added here after completing local testing and verification.
 
 ## Disclaimer
 
-This software provides automated document analysis for academic and human-review purposes only. It does not provide legal advice or guarantee completeness or correctness. Consult a qualified legal professional for legal decisions.
+This project is intended for academic learning and human-assisted document review only.
+
+The results generated by the system may be incomplete or incorrect. The application does not provide legal advice, determine legal enforceability, or guarantee the identification of all contractual risks.
+
+Users should consult a qualified legal professional before making decisions based on a contract.
